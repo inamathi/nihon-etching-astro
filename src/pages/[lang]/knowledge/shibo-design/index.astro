@@ -12,6 +12,7 @@ import PageSectionHeading from "@/components/ui/PageSectionHeading.astro";
 
 import { t, toLang, getMessage, type Lang } from "@/locales/multilingual";
 import LinkButton from "@/components/ui/LinkButton.astro";
+import DisclaimerNote from "@/components/common/DisclaimerNote.astro";
 
 export const getStaticPaths = () => [
   { params: { lang: "ja" } },
@@ -91,6 +92,10 @@ const techArticleSchema = {
   publisher: { "@id": "https://nihon-etching.co.jp/#organization" },
   about: ["シボ加工", "金型表面処理", "抜き勾配", "テクスチャリング"],
 };
+
+// 英語版の公開は true にする
+const EN_READY = true;
+const showWip = lang === "en" && !EN_READY;
 ---
 
 <Base
@@ -100,9 +105,7 @@ const techArticleSchema = {
   ogImage="/ogp/ogp_technology.webp"
   breadcrumbItems={breadcrumbItems}
 >
-  {
-    /* 新規スキーマは slot="head"。BreadcrumbList は Base 側の既存パターンに任せ二重注入しない */
-  }
+  {/* 新規スキーマは slot="head"。BreadcrumbList は Base 側の既存パターンに任せ二重注入しない */}
   <script
     type="application/ld+json"
     set:html={JSON.stringify(faqSchema)}
@@ -113,10 +116,7 @@ const techArticleSchema = {
     set:html={JSON.stringify(techArticleSchema)}
     slot="head"
   />
-
-  {
-    /* キービジュアル（既存 shibo ページと同じ PageHeader。画像は暫定で shibo のKVを流用） */
-  }
+  {/* キービジュアル（既存 shibo ページと同じ PageHeader。画像は暫定で shibo のKVを流用） */}
   <PageHeader
     eyebrowText="KNOWLEDGE"
     title={t(lang, `${K}.page.title`)}
@@ -131,6 +131,9 @@ const techArticleSchema = {
       items={breadcrumbItems}
     />
 
+    <!-- 注意書き -->
+    {!showWip && <DisclaimerNote lang={lang} />}
+
     {/* ── セクション1：思想（差別化の核） ── */}
     <section class="l-section why-block">
       <PageSectionHeading text={t(lang, `${K}.body.why.heading`)} />
@@ -144,7 +147,9 @@ const techArticleSchema = {
           />
         </figure>
         <div class="c-techIntro__box c-techIntro__box--compact">
-          {whyParagraphs.map((p) => <p class="c-techIntro__text">{p}</p>)}
+          {whyParagraphs.map((p) => (
+            <p class="c-techIntro__text">{p}</p>
+          ))}
         </div>
       </div>
     </section>
@@ -156,61 +161,55 @@ const techArticleSchema = {
         <p class="c-techIntro__text">{t(lang, `${K}.body.solve.intro`)}</p>
       </div>
       <dl class="p-knowledge__solve">
-        {
-          rows.map((row) => (
-            <div class="solve-card">
-              <dt class="solve-card__problem">
-                <span class="solve-card__label">
-                  {t(lang, `${K}.body.solve.label.problem`)}
+        {rows.map((row) => (
+          <div class="solve-card">
+            <dt class="solve-card__problem">
+              <span class="solve-card__label">
+                {t(lang, `${K}.body.solve.label.problem`)}
+              </span>
+              <span class="solve-card__text">{row.problem}</span>
+            </dt>
+            <dd class="solve-card__solution">
+              <span class="solve-card__label solve-card__label--solve">
+                <span class="solve-card__arrow" aria-hidden="true">
+                  →
                 </span>
-                <span class="solve-card__text">{row.problem}</span>
-              </dt>
-              <dd class="solve-card__solution">
-                <span class="solve-card__label solve-card__label--solve">
-                  <span class="solve-card__arrow" aria-hidden="true">
-                    →
-                  </span>
-                  {t(lang, `${K}.body.solve.label.solution`)}
-                </span>
-                <span class="solve-card__text">{row.solution}</span>
-              </dd>
-            </div>
-          ))
-        }
+                {t(lang, `${K}.body.solve.label.solution`)}
+              </span>
+              <span class="solve-card__text">{row.solution}</span>
+            </dd>
+          </div>
+        ))}
       </dl>
     </section>
 
-    {
-      /* ── セクション3：FAQ（大きいQカード・アコーディオンなし・全問オープン） ── */
-    }
+    {/* ── セクション3：FAQ（大きいQカード・アコーディオンなし・全問オープン） ── */}
     <section class="l-section">
       <PageSectionHeading text={t(lang, `${K}.body.faq.heading`)} />
       <div class="p-knowledge__faq">
-        {
-          faqItems.map((f) => (
-            <article class="qa-card">
-              <p class="qa-card__q">
-                <img
-                  class="qa-card__badge"
-                  src={`${baseRoot}/images/common/icon__bullet--question.webp`}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="qa-card__qtext">{f.q}</span>
-              </p>
-              <div class="qa-card__a">
-                <p>{f.a}</p>
-                {f.linkTo && (
-                  <p class="qa-card__link">
-                    <a href={`${basePath}/${f.linkTo}/`}>→ {f.linkLabel}</a>
-                  </p>
-                )}
-              </div>
-            </article>
-          ))
-        }
+        {faqItems.map((f) => (
+          <article class="qa-card">
+            <p class="qa-card__q">
+              <img
+                class="qa-card__badge"
+                src={`${baseRoot}/images/common/icon__bullet--question.webp`}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="qa-card__qtext">{f.q}</span>
+            </p>
+            <div class="qa-card__a">
+              <p>{f.a}</p>
+              {f.linkTo && (
+                <p class="qa-card__link">
+                  <a href={`${basePath}/${f.linkTo}/`}>→ {f.linkLabel}</a>
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
       <!-- 技術FAQへの相互リンク -->
       <div class="p-knowledge__faqMore">
@@ -222,23 +221,19 @@ const techArticleSchema = {
       </div>
     </section>
 
-    {
-      /* ── セクション4：用語ミニ解説（後日 /knowledge/glossary/ へ差し替え可能） ── */
-    }
+    {/* ── セクション4：用語ミニ解説（後日 /knowledge/glossary/ へ差し替え可能） ── */}
     <section class="l-section">
       <PageSectionHeading text={t(lang, `${K}.body.glossary.heading`)} />
       <div class="c-techIntro__box c-techIntro__box--compact">
         <p class="c-techIntro__text">{t(lang, `${K}.body.glossary.intro`)}</p>
       </div>
       <dl class="p-knowledge__glossary">
-        {
-          terms.map((term) => (
-            <div class="glossary__item">
-              <dt>{term.term}</dt>
-              <dd>{term.definition}</dd>
-            </div>
-          ))
-        }
+        {terms.map((term) => (
+          <div class="glossary__item">
+            <dt>{term.term}</dt>
+            <dd>{term.definition}</dd>
+          </div>
+        ))}
       </dl>
       <p class="p-knowledge__note">{t(lang, `${K}.body.glossary.note`)}</p>
     </section>
@@ -251,10 +246,12 @@ const techArticleSchema = {
         class="p-knowledge__related"
         aria-label={lang === "ja" ? "関連ページ" : "Related"}
       >
-        <a href={`${basePath}/technology/shibo/`}>{t(lang, "nav.tech_shibo")}</a
-        >
-        <a href={`${basePath}/technology/laser/`}>{t(lang, "nav.tech_laser")}</a
-        >
+        <a href={`${basePath}/technology/shibo/`}>
+          {t(lang, "nav.tech_shibo")}
+        </a>
+        <a href={`${basePath}/technology/laser/`}>
+          {t(lang, "nav.tech_laser")}
+        </a>
         <a href={`${basePath}/contact/`}>{t(lang, "nav.contact")}</a>
       </nav>
     </section>

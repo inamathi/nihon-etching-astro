@@ -2086,6 +2086,11 @@ const messages = {
         },
       },
     },
+    // ── 共通：数値の目安に関する注意書き（DisclaimerNote.astro） ──
+    disclaimer: {
+      ja: "本ページに掲載している数値は一般的な目安です。実際の値は、樹脂材料・成形条件・金型の材質や形状・シボ柄などの条件によって変わります。",
+      en: "Figures on this page are general guidelines. Actual values vary depending on conditions such as resin material, molding conditions, mold steel and geometry, and texture pattern.",
+    },
   },
 
   /* Footer */
@@ -2352,7 +2357,6 @@ const INFORMATION_ITEMS: InformationItem[] = [
       en: "A 5-axis laser engraving machine has been installed at our headquarters factory.",
     },
   },
-  // ...上位から１０件
 ];
 
 export function getInformationItems(limit = 10): InformationItem[] {

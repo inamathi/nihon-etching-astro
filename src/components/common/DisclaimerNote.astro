@@ -1,0 +1,49 @@
+---
+// ============================================================
+//  数値の目安に関する注意書き
+//  配置場所: src/components/ui/DisclaimerNote.astro
+//
+//  使い方:
+//    <DisclaimerNote lang={lang} />
+//    文言は multilingual.ts の "knowledge.disclaimer" を参照
+//    ページ固有の文言にしたい場合は slot で上書き
+//    <DisclaimerNote lang={lang}>任意の文言</DisclaimerNote>
+// ============================================================
+import { t, type Lang } from "@/locales/multilingual";
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+---
+
+<p class:list={["c-disclaimer", className]} role="note">
+  <span class="c-disclaimer__mark" aria-hidden="true">
+    ※
+  </span>
+  <span class="c-disclaimer__text">
+    <slot>{t(lang, "knowledge.disclaimer")}</slot>
+  </span>
+</p>
+
+<style lang="scss">
+  .c-disclaimer {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.4em;
+    padding: 0.6rem 0.9rem;
+    font-size: var(--fs-r-s, 0.8rem);
+    line-height: 1.7;
+    color: rgba(#e7e4a8, 0.72);
+    background: rgba(#fff, 0.04);
+    border-radius: 4px;
+    margin: auto;
+    width: 100%;
+  }
+
+  .c-disclaimer__mark {
+    flex: none;
+  }
+</style>

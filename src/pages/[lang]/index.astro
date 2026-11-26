@@ -57,7 +57,6 @@ const topSchema = {
 };
 ---
 
-
 <Base
   lang={lang}
   title={title}
@@ -93,21 +92,20 @@ const topSchema = {
     <!-- ページ内リンク -->
     <DomesticLink lang={lang} />
     <!-- Gallery Technology -->
-    {
-      Object.entries(topGalleries).map(([groupKey, group]) => (
-        <section class={`top-gallery top-gallery--${groupKey}`}>
-          <SectionHeading
-            title={t(lang, group.titleKey)}
-            subtitle={t(lang, group.subTitleKey)}
-            align="center"
-            as="h2"
-          />
-          <ImageGallery lang={lang} items={group.items} />
-        </section>
-      ))
-    }
+    {Object.entries(topGalleries).map(([groupKey, group]) => (
+      <section class={`top-gallery top-gallery--${groupKey}`}>
+        <SectionHeading
+          title={t(lang, group.titleKey)}
+          subtitle={t(lang, group.subTitleKey)}
+          align="center"
+          as="h2"
+        />
+        <ImageGallery lang={lang} items={group.items} />
+      </section>
+    ))}
   </section>
   <!-- PDFビューワー -->
+  <PdfViewer src="/pdf/shibo_3waysample-2611.pdf" />
   <PdfViewer src="/pdf/Next-Dimension-CMF.pdf" />
   <PdfViewer src="/pdf/technote-tfc-2508.pdf" />
   <!-- Information -->

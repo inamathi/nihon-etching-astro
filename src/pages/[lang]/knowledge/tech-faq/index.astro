@@ -18,6 +18,7 @@ import {
   faqBlocksToText,
 } from "@/locales/faq/tech-faq";
 import LinkButton from "@/components/ui/LinkButton.astro";
+import DisclaimerNote from "@/components/common/DisclaimerNote.astro";
 
 export const getStaticPaths = () => [
   { params: { lang: "ja" } },
@@ -128,8 +129,7 @@ const showWip = lang === "en" && !EN_READY;
   noindex={showWip}
   hideEnAlternate={!EN_READY}
 >
-  {
-    /*
+  {/*
   構造化データ（FAQPage / TechArticle）
   ・英語版の準備中（showWip）は出力しない
     画面に質問・回答が表示されていないのに構造化データだけ出すと、
@@ -137,25 +137,21 @@ const showWip = lang === "en" && !EN_READY;
   ・slot は Base の直接の子に付ける必要があるので、Fragment に slot="head" を付け、
     条件分岐はその内側で行う
   ・英語版を公開するときは frontmatter の EN_READY を true にする
-*/
-  }
+*/}
   <Fragment slot="head">
-    {
-      !showWip && (
-        <>
-          <script
-            type="application/ld+json"
-            set:html={JSON.stringify(faqSchema)}
-          />
-          <script
-            type="application/ld+json"
-            set:html={JSON.stringify(techArticleSchema)}
-          />
-        </>
-      )
-    }
+    {!showWip && (
+      <>
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(faqSchema)}
+        />
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(techArticleSchema)}
+        />
+      </>
+    )}
   </Fragment>
-
   {/* KVは暫定で shibo-design のヘッダー画像を流用 */}
   <PageHeader
     eyebrowText="KNOWLEDGE"
@@ -171,91 +167,89 @@ const showWip = lang === "en" && !EN_READY;
       items={breadcrumbItems}
     />
 
-    {
-      showWip ? (
-        <div class="p-techfaq__wip">
-          <p class="p-techfaq__wipTitle">Under Construction</p>
-          <p>
-            The English version of this page is under construction. The Japanese
-            version is available now.
-          </p>
-          <LinkButton
-            href={`${baseRoot}/ja/knowledge/tech-faq/`}
-            label="View the Japanese version"
-            variant="secondary"
-          />
-        </div>
-      ) : (
-        <>
-          {" "}
-          <div class="p-techfaq" data-lang={lang}>
-            {/* ── 左：操作パレット（固定ナビ＋フィルタ＋連動ハイライト） ── */}
-            <aside class="p-techfaq__rail">
-              <div class="p-techfaq__filter">
-                <input
-                  id="faqFilter"
-                  type="search"
-                  autocomplete="off"
-                  placeholder={L(ui.filterPlaceholder)}
-                  aria-label={L(ui.filterPlaceholder)}
-                />
-                <button id="faqClear" type="button" aria-label="clear">
-                  ×
-                </button>
-              </div>
-              <p class="p-techfaq__count" id="faqCount" />
+    <!-- 注意書き -->
+    {!showWip && <DisclaimerNote lang={lang} />}
 
-              <details class="p-techfaq__toc" id="faqToc" open>
-                <summary>{L(ui.tocLabel)}</summary>
-                <nav
-                  class="p-techfaq__nav"
-                  id="faqNav"
-                  aria-label={L(ui.tocLabel)}
-                >
-                  {cats.map((cat) => (
-                    <div class="p-techfaq__group" data-cat={cat.id}>
-                      <span class="p-techfaq__cat">
-                        <span class="p-techfaq__mk">{cat.mark}</span>
-                        {L(cat.label)}
-                      </span>
-                      {cat.items.map((it) => (
-                        <a class="p-techfaq__link" href={`#${it.id}`}>
-                          <span class="p-techfaq__qn">
-                            {it.id.toUpperCase()}
-                          </span>
-                          <span class="p-techfaq__qt">{it.c.q}</span>
-                        </a>
-                      ))}
-                    </div>
-                  ))}
-                </nav>
-              </details>
-            </aside>
+    {showWip ? (
+      <div class="p-techfaq__wip">
+        <p class="p-techfaq__wipTitle">Under Construction</p>
+        <p>
+          The English version of this page is under construction. The Japanese
+          version is available now.
+        </p>
+        <LinkButton
+          href={`${baseRoot}/ja/knowledge/tech-faq/`}
+          label="View the Japanese version"
+          variant="secondary"
+        />
+      </div>
+    ) : (
+      <>
+        {" "}
+        <div class="p-techfaq" data-lang={lang}>
+          {/* ── 左：操作パレット（固定ナビ＋フィルタ＋連動ハイライト） ── */}
+          <aside class="p-techfaq__rail">
+            <div class="p-techfaq__filter">
+              <input
+                id="faqFilter"
+                type="search"
+                autocomplete="off"
+                placeholder={L(ui.filterPlaceholder)}
+                aria-label={L(ui.filterPlaceholder)}
+              />
+              <button id="faqClear" type="button" aria-label="clear">
+                ×
+              </button>
+            </div>
+            <p class="p-techfaq__count" id="faqCount" />
 
-            {/* ── 中央：回答本文 ── */}
-            <div class="p-techfaq__main">
-              {cats.map((cat) => (
-                <section
-                  class="p-techfaq__cat-sec"
-                  id={`cat-${cat.id}`}
-                  data-cat={cat.id}
-                >
-                  <div class="p-techfaq__catHead">
-                    <span class="p-techfaq__catMk">{cat.mark}</span>
-                    <h2 class="p-techfaq__catLabel">{cat.label[lang]}</h2>
+            <details class="p-techfaq__toc" id="faqToc" open>
+              <summary>{L(ui.tocLabel)}</summary>
+              <nav
+                class="p-techfaq__nav"
+                id="faqNav"
+                aria-label={L(ui.tocLabel)}
+              >
+                {cats.map((cat) => (
+                  <div class="p-techfaq__group" data-cat={cat.id}>
+                    <span class="p-techfaq__cat">
+                      <span class="p-techfaq__mk">{cat.mark}</span>
+                      {L(cat.label)}
+                    </span>
+                    {cat.items.map((it) => (
+                      <a class="p-techfaq__link" href={`#${it.id}`}>
+                        <span class="p-techfaq__qn">{it.id.toUpperCase()}</span>
+                        <span class="p-techfaq__qt">{it.c.q}</span>
+                      </a>
+                    ))}
                   </div>
-                  {cat.items.map((it) => (
-                    <article class="p-techfaq__qa" id={it.id}>
-                      <div class="p-techfaq__q">
-                        <span class="p-techfaq__tag">
-                          {it.id.toUpperCase()}
-                        </span>
-                        <h3>{it.c.q}</h3>
-                      </div>
-                      <div class="p-techfaq__a">
-                        <FaqAnswer blocks={it.c.a} />
-                      </div>
-                      {/* 
+                ))}
+              </nav>
+            </details>
+          </aside>
+
+          {/* ── 中央：回答本文 ── */}
+          <div class="p-techfaq__main">
+            {cats.map((cat) => (
+              <section
+                class="p-techfaq__cat-sec"
+                id={`cat-${cat.id}`}
+                data-cat={cat.id}
+              >
+                <div class="p-techfaq__catHead">
+                  <span class="p-techfaq__catMk">{cat.mark}</span>
+                  <h2 class="p-techfaq__catLabel">{cat.label[lang]}</h2>
+                </div>
+                {cat.items.map((it) => (
+                  <article class="p-techfaq__qa" id={it.id}>
+                    <div class="p-techfaq__q">
+                      <span class="p-techfaq__tag">{it.id.toUpperCase()}</span>
+                      <h3>{it.c.q}</h3>
+                    </div>
+                    <div class="p-techfaq__a">
+                      <FaqAnswer blocks={it.c.a} />
+                    </div>
+                    {/* 
                       {it.terms.length > 0 && (
                         <div class="p-techfaq__terms">
                           <span class="p-techfaq__termsLabel">
@@ -267,26 +261,25 @@ const showWip = lang === "en" && !EN_READY;
                         </div>
                       )}
                         */}
-                    </article>
-                  ))}
-                </section>
-              ))}
-              {/* 相互リンク用 */}
-              <div class="p-techfaq__guideLink">
-                <LinkButton
-                  href={`${basePath}/knowledge/shibo-design/`}
-                  label={L(ui.guideLink)}
-                  variant="secondary"
-                />
-              </div>
-              <p class="p-techfaq__empty" id="faqEmpty">
-                {L(ui.emptyMsg)}
-              </p>
+                  </article>
+                ))}
+              </section>
+            ))}
+            {/* 相互リンク用 */}
+            <div class="p-techfaq__guideLink">
+              <LinkButton
+                href={`${basePath}/knowledge/shibo-design/`}
+                label={L(ui.guideLink)}
+                variant="secondary"
+              />
             </div>
+            <p class="p-techfaq__empty" id="faqEmpty">
+              {L(ui.emptyMsg)}
+            </p>
           </div>
-        </>
-      )
-    }
+        </div>
+      </>
+    )}
   </div>
 </Base>
 
