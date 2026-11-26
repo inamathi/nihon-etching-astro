@@ -416,7 +416,7 @@ const messages = {
     },
 
     p1: {
-      ja: "金型シボ加工メーカー、株式会社日本エッチングは昭和46年の創業以来、プラスティックや金属をはじめとするあらゆる素材に「シボ加工」を施す専門企業として、国内外で高い評価を得続けています。",
+      ja: "金型シボ加工メーカー「日本エッチング」は昭和46年の創業以来、プラスティックや金属をはじめとするあらゆる素材に「シボ加工」を施す専門企業として、国内外で高い評価を得続けています。",
       en: "Since 1971, Nihon Etching has specialized in surface texturing for a wide range of materials—including plastics and metals—earning trust and recognition in Japan and abroad.",
     },
     p2: {
@@ -424,8 +424,8 @@ const messages = {
       en: "Through precision texturing, we reveal the inherent character of materials—plastics, metals, glass, and stone—and enhance their perceived value.",
     },
     p3: {
-      ja: "多くのメーカーにとって、シボ加工は金型製作の最終工程に過ぎず、単なる「表面処理」と見なされがちです。日本エッチングはこれに異議を唱え、シボ加工が製品の「顔」を決定づける重要なデザイン要素であるという価値観を提案します。",
-      en: "Texturing is often treated as a final step—just a surface finish. We believe it is a core design element that defines a product’s identity, and we advocate that value to our partners.",
+      ja: "多くのメーカーにとって、シボ加工は金型製作の最終工程に過ぎず、単なる「表面処理」と見なされがちです。金型シボ加工専門メーカーである日本エッチングはこれに異議を唱え、シボ加工が製品の「顔」を決定づける重要なデザイン要素であるという価値観を提案します。",
+      en: "For many manufacturers, shibo texturing is merely the final step in mold making and is often regarded as just a 'surface treatment.' Nihon Etching, a specialist mold texturing manufacturer, challenges this view and proposes a different perspective: that shibo is a key design element that defines the 'face' of a product.",
     },
 
     sectionTitle: {
@@ -765,7 +765,7 @@ const messages = {
     overview_access: {
       eyebrow: { ja: "Company", en: "Company" },
       lead: {
-        ja: "金型シボ加工メーカー日本エッチングの企業情報と、本社へのアクセス方法をご紹介します",
+        ja: "日本エッチングの企業情報と、本社へのアクセス方法をご紹介します",
         en: "An overview of Nihon Etching and access information for our headquarters.",
       },
       title: { ja: "会社概要／アクセス", en: "Company Profile & Access" },
@@ -1183,7 +1183,7 @@ const messages = {
       page: {
         title: { ja: "シボ加工", en: "Shibo" },
         lead: {
-          ja: "金型シボ加工メーカー日本エッチングの高いテクスチャリング技術が、素材の表情を引き出し、機能性を向上させます",
+          ja: "金型シボ加工メーカーである日本エッチングの高いテクスチャリング技術が、素材の表情を引き出し、機能性を向上させます",
           en: "Nihon Etching’s advanced texturing technology brings out the character of materials while enhancing their functionality.",
         },
       },
@@ -1192,7 +1192,7 @@ const messages = {
           paragraphs: {
             ja: [
               "金属（金型・平板・ロール）・プラスチック・ガラス・石など、あらゆる物が持っている素材の表情を引き出し、 高級感や付加価値を高めるために表面処理を施すことをシボ加工といいます。",
-              "金型シボ加工メーカー日本エッチングがシボ加工を施した素材は、パソコンやプリンターといったOA機器から、 自動車の内装パネル、携帯電話や家庭用ゲーム機等さまざまな製品に使用されています。",
+              "日本エッチングがシボ加工を施した素材は、パソコンやプリンターといったOA機器から、 自動車の内装パネル、携帯電話や家庭用ゲーム機等さまざまな製品に使用されています。",
               "化学薬品の作用によって金属物の表面を浸食除去する「エッチング」をはじめとするシボ加工。 素材の表面に梨地や砂目、岩目といった均一なパターンを刻むことにより、 製品の寿命を長く保ち、外観の美しさや高級感を演出します。",
             ],
             en: [
@@ -1271,8 +1271,8 @@ const messages = {
       graphic: {
         title: { ja: "グラフィックパターン", en: "Graphic Pattern" },
         desc: {
-          ja: "弊社のシボ加工技術により、精密なパターンやグラフィックを表現することが可能です。",
-          en: "Our texture processing technology enables the precise reproduction of detailed patterns and graphic designs.",
+          ja: "日本エッチングの高いシボ加工技術により、精密なパターンやグラフィックを表現することが可能です。",
+          en: "Nihon Etching's advanced shibo texturing technology makes it possible to reproduce precise patterns and graphics.",
         },
         gallery: {
           cap01: {
@@ -1340,7 +1340,7 @@ const messages = {
             ja: [
               "CMF（カラーマテリアルフィニッシュ）の重要性から、F（フィニッシング）にも非常に注目が集まっており、プラスチック製品自体の製品価値/商品価値/デザイン価値をいかに高めるか、レーザーテクスチャリングでの新しい可能性について常に模索しております。",
               "シボ加工のデジタル化への移行は日々進んでおり、レーザーテクスチャリングは伝統的な加工方法における限界を打破する技術のひとつです。 ",
-              "金型シボ加工メーカー日本エッチングではデザイン変更に対する難しさ、完成品質の誤差、新しいビジネス開拓のための機能的表面の施作という今日の挑戦にデジタルレーザーテクスチャリングの加工技術をご提案します。",
+              "日本エッチングではデザイン変更に対する難しさ、完成品質の誤差、新しいビジネス開拓のための機能的表面の施作という今日の挑戦にデジタルレーザーテクスチャリングの加工技術をご提案します。",
             ],
             en: [
               "Recently, due to the growing importance of CMF (Color Material Finish), significant attention has also been focused on the “F” (Finishing). We are constantly exploring new possibilities through laser texturing to enhance the product value, commercial value, and design value of plastic products themselves.",
@@ -1355,7 +1355,7 @@ const messages = {
         },
         description: {
           ja: [
-            "金型シボ加工メーカー日本エッチングでは５軸レーザー彫刻機を使用し、多方向（５軸）からの彫刻技術をすべてデジタル処理で行います。シボ加工、彫刻、マーキング、微細加工等を2D平面だけではなく、3D曲面へ効率的に再現することが可能となりました。",
+            "日本エッチングでは５軸レーザー彫刻機を使用し、多方向（５軸）からの彫刻技術をすべてデジタル処理で行います。シボ加工、彫刻、マーキング、微細加工等を2D平面だけではなく、3D曲面へ効率的に再現することが可能となりました。",
             "このシステムにより、これまでのシボ加工の限界を打ち破り、金型デザインの可能性を驚異的に拡大することができます。",
           ],
           en: [
@@ -1510,7 +1510,7 @@ const messages = {
     listpage: {
       title: { ja: "グループリスト", en: "Group list" },
       lead: {
-        ja: "金型シボ加工メーカー日本エッチングは世界中に日本の技術を伝えるべく、海外進出や現地の工場との提携を精力的に進めています",
+        ja: "日本エッチングは世界中に日本の技術を伝えるべく、海外進出や現地の工場との提携を精力的に進めています",
         en: "We are actively expanding overseas and partnering with local factories to bring Japanese technology to the world.",
       },
       section: {
@@ -1567,7 +1567,7 @@ const messages = {
     ne: {
       pageTitle: { ja: "NEグループ（直営）", en: "NE Group(Direct)" },
       lead: {
-        ja: "金型シボ加工メーカー日本エッチングは世界中に日本の技術を伝えるべく、海外進出や現地の工場との提携を精力的に進めています",
+        ja: "日本エッチングは世界中に日本の技術を伝えるべく、海外進出や現地の工場との提携を精力的に進めています",
         en: "We are expanding globally to bring Japanese technology to the world.",
       },
     },
@@ -1593,7 +1593,7 @@ const messages = {
     page: {
       title: { ja: "採用情報", en: "Recruit" },
       lead: {
-        ja: "金型シボ加工メーカー日本エッチングでは、事業拡大につき正社員を募集しています。",
+        ja: "日本エッチングでは、事業拡大につき正社員を募集しています。",
         en: "We are hiring full-time employees to support our business growth.",
       },
       imageAlt: { ja: "採用情報", en: "Recruit" },
@@ -1603,7 +1603,7 @@ const messages = {
       intro: {
         paragraphs: {
           ja: [
-            "金型シボ加工メーカー日本エッチングでは、事業拡大のため正社員を大募集しています。",
+            "日本エッチングでは、事業拡大のため正社員を募集しています。",
             "世界に拡がる技術革新の追従だけではなく、環境や人に対しての投資を重んじる経営方針で躍進を続けています。",
             "社員一人一人のやりがいと仕事に対する誇りを大事に、共に向上を目指す人材を広く募集しています。",
           ],
