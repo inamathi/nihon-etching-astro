@@ -150,7 +150,15 @@ export function mountPdfViewer(root: HTMLElement, opts: Opts = {}) {
       .default;
     pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
-    pdfDoc = await pdfjs.getDocument(pdfSrc).promise;
+    const pdfjsBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/pdfjs`;
+    pdfDoc = await pdfjs.getDocument({
+      url: pdfSrc,
+      wasmUrl: `${pdfjsBase}/wasm/`, // JPEG2000(OpenJPEG) デコーダー。末尾スラッシュ必須
+      cMapUrl: `${pdfjsBase}/cmaps/`, // 日本語フォントの文字化け・欠け対策
+      cMapPacked: true,
+      standardFontDataUrl: `${pdfjsBase}/standard_fonts/`,
+    }).promise;
+
     totalPages = pdfDoc.numPages;
     pageNum = clamp(pageNum, 1, totalPages);
 
