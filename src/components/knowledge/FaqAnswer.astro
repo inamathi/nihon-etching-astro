@@ -3,8 +3,10 @@
 //  FaqAnswer.astro  — 技術Q&A の回答ブロックを描画
 //  配置想定: src/components/knowledge/FaqAnswer.astro
 //  ブロック種別ごとに描画。テキストは既に単一言語に解決済みのものを受ける
+//  本文中の [→Q30] は qrefToHtml で #q30 へのリンクに変換（エスケープ済みなので set:html で安全に出力）
 // ============================================================
 import type { FaqBlock } from "@/locales/faq/tech-faq";
+import { qrefToHtml } from "@/locales/faq/tech-faq";
 
 interface Props {
   blocks: FaqBlock[];
@@ -12,75 +14,77 @@ interface Props {
 const { blocks } = Astro.props;
 ---
 
-{
-  blocks.map((b) => (
-    <>
-      {b.type === "p" && <p class="faq-p">{b.text}</p>}
+{blocks.map((b) => (
+  <>
+    {b.type === "p" && <p class="faq-p" set:html={qrefToHtml(b.text)} />}
 
-      {b.type === "note" && <p class="faq-note">{b.text}</p>}
+    {b.type === "note" && <p class="faq-note" set:html={qrefToHtml(b.text)} />}
 
-      {b.type === "cases" && (
-        <div class="faq-cases">
-          {b.items.map((it) => (
-            <div class="faq-case">
-              <b class="faq-case__label">{it.label}</b>
-              <span class="faq-case__text">{it.text}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {b.type === "defs" && (
-        <dl class="faq-defs">
-          {b.items.map((it) => (
-            <>
-              <dt>{it.dt}</dt>
-              <dd>{it.dd}</dd>
-            </>
-          ))}
-        </dl>
-      )}
-
-      {b.type === "table" && (
-        <div class="faq-tableWrap">
-          <table>
-            <thead>
-              <tr>
-                {b.head.map((h) => (
-                  <th scope="col">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {b.rows.map((r) => (
-                <tr>
-                  {r.map((c, i) =>
-                    i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>,
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {b.type === "list" &&
-        (b.ordered ? (
-          <ol class="faq-list faq-list--num">
-            {b.items.map((x) => (
-              <li>{x}</li>
-            ))}
-          </ol>
-        ) : (
-          <ul class="faq-list">
-            {b.items.map((x) => (
-              <li>{x}</li>
-            ))}
-          </ul>
+    {b.type === "cases" && (
+      <div class="faq-cases">
+        {b.items.map((it) => (
+          <div class="faq-case">
+            <b class="faq-case__label">{it.label}</b>
+            <span class="faq-case__text" set:html={qrefToHtml(it.text)} />
+          </div>
         ))}
-    </>
-  ))
-}
+      </div>
+    )}
+
+    {b.type === "defs" && (
+      <dl class="faq-defs">
+        {b.items.map((it) => (
+          <>
+            <dt>{it.dt}</dt>
+            <dd set:html={qrefToHtml(it.dd)} />
+          </>
+        ))}
+      </dl>
+    )}
+
+    {b.type === "table" && (
+      <div class="faq-tableWrap">
+        <table>
+          <thead>
+            <tr>
+              {b.head.map((h) => (
+                <th scope="col">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {b.rows.map((r) => (
+              <tr>
+                {r.map((c, i) =>
+                  i === 0 ? (
+                    <th scope="row" set:html={qrefToHtml(c)} />
+                  ) : (
+                    <td set:html={qrefToHtml(c)} />
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+
+    {b.type === "list" &&
+      (b.ordered ? (
+        <ol class="faq-list faq-list--num">
+          {b.items.map((x) => (
+            <li set:html={qrefToHtml(x)} />
+          ))}
+        </ol>
+      ) : (
+        <ul class="faq-list">
+          {b.items.map((x) => (
+            <li set:html={qrefToHtml(x)} />
+          ))}
+        </ul>
+      ))}
+  </>
+))}
 
 <style lang="scss">
   @use "@styles/var" as *;
@@ -173,7 +177,10 @@ const { blocks } = Astro.props;
   .faq-tableWrap thead th {
     background: rgba(#fff, 0.06);
     font-weight: 700;
-    white-space: nowrap;
+    // white-space: nowrap;
+    white-space: pre-line;
+    place-items: center;
+    vertical-align: middle;
   }
   .faq-tableWrap tbody th {
     font-weight: 500;
@@ -219,5 +226,14 @@ const { blocks } = Astro.props;
     font-variant-numeric: tabular-nums;
     font-family: var(--font-accent);
     font-weight: var(--font-weight-heading);
+  }
+
+  /* 設問参照リンク [→Q30]（set:html で出力するためスコープ外 → :global） */
+  :global(.c-qref) {
+    margin-left: 0.25em;
+    white-space: nowrap;
+    color: $color-accent;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 </style>

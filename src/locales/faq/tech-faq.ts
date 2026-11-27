@@ -90,7 +90,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "生地の『絞り（しぼり）』から派生した言葉で、織物の織り方・織り地・生地、手触りや感触・質感、そして金属表面をエッチングやサンドブラストによって加飾する工法、という複数の意味を持ちます。実務では最後の意味で使い、家電・自動車・雑貨品などあらゆるプラスチック製品に用いられている表面加工を指します。",
+          text: "生地の『絞り（しぼり）』から派生した言葉で、織物の織り方・織り地・生地、手触りや感触・質感、そして金属表面をエッチング・サンドブラスト・レーザーなどによって加飾する工法、という複数の意味を持ちます。実務では最後の意味で使い、家電・自動車・雑貨品などあらゆるプラスチック製品に用いられている表面加工を指します。",
         },
       ],
     },
@@ -99,7 +99,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "The word derives from shibori, a Japanese term for wrinkled or crinkled fabric. It has several meanings: the weave or texture of a fabric, the feel or quality of a surface to the touch, and a method of decorating metal surfaces by etching or sandblasting. In industry, it is used in the last sense, referring to the surface texturing applied to all kinds of plastic products, including home appliances, automotive parts, and consumer goods.",
+          text: "The word derives from shibori, a Japanese term for wrinkled or crinkled fabric. It has several meanings: the weave or texture of a fabric, the feel or quality of a surface to the touch, and a method of decorating metal surfaces using techniques such as etching, sandblasting, or laser processing. In industry, it is used in the last sense, referring to the surface texturing applied to all kinds of plastic products, including home appliances, automotive parts, and consumer goods.",
         },
       ],
     },
@@ -159,7 +159,7 @@ export const faqItems: FaqItem[] = [
           type: "list",
           items: [
             "様々な装飾パターンの形成が可能",
-            "ウエルド・ヒケなどの成形による外観不良を見えにくくする",
+            "ウェルド・ヒケなどの成形による外観不良を見えにくくする",
             "塗装に比べ、材着（材料着色）で低コストを実現",
             "密着部分の減少による異音防止",
           ],
@@ -198,7 +198,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "表面の光沢度のことで、「ツヤ」とも呼びます。専用のグロス測定機で数値管理します。シボの深さ・粗さ・仕上げ処理によって変化し、ヒケやウエルドといった外観不良の見え方を大きく左右します。",
+          text: "表面の光沢度のことで、「ツヤ」とも呼びます。専用のグロス測定機で数値管理します。シボの深さ・粗さ・仕上げ処理によって変化し、ヒケやウェルドといった外観不良の見え方を大きく左右します。",
         },
         {
           type: "p",
@@ -279,7 +279,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "p",
-          text: "シボによる追加勾配の目安は、シボ深さ（μm）÷8程度を基本とします。例えばシボ深さ40μmの場合、シボによる追加勾配の目安は約5°です。実際の製品設計では、これに製品形状として必要な基本抜き勾配を加えて検討します。ただし、必要な勾配は樹脂、シボ形状、成形条件、製品形状などによって変化します。",
+          text: "シボによる追加勾配の目安は、シボ深さ（μm）÷8程度を基本とします。例えばシボ深さ40μmの場合、シボによる追加勾配の目安は約5°です。実際の製品設計では、これに製品形状として必要な基本抜き勾配を加えて検討します。ただし、必要な勾配は樹脂、シボ形状、成形条件、製品形状などによって変化します。なお、シボパターンによっては『1度＝10μm』を基準とする場合もございます。",
         },
       ],
     },
@@ -296,7 +296,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "p",
-          text: "As a guideline, the additional draft required for shibo is approximately the shibo depth (μm) ÷ 8. For example, a shibo depth of 40 μm calls for about 5° of additional draft. In actual product design, this is added to the base draft required by the part geometry. However, the required draft varies depending on the resin, shibo pattern, molding conditions, and part geometry.",
+          text: "As a guideline, the additional draft required for shibo is approximately the shibo depth (μm) ÷ 8. For example, a shibo depth of 40 μm calls for about 5° of additional draft. In actual product design, this is added to the base draft required by the part geometry. However, the required draft varies depending on the resin, shibo pattern, molding conditions, and part geometry. Depending on the shibo pattern, a guideline of 1° per 10 μm of depth may be used instead.",
         },
       ],
     },
@@ -310,9 +310,9 @@ export const faqItems: FaqItem[] = [
         {
           type: "table",
           head: [
-            "抜き勾配",
-            "許容シボ深さ（8μm/度）",
-            "参考：10μm/度",
+            "シボ分の追加勾配\n（基本勾配に加算）",
+            "許容シボ深さ\n（8μm/度）",
+            "シボパターンにより\n（10μm/度）",
             "該当するシボの目安",
           ],
           rows: [
@@ -371,7 +371,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "「シボ深さ10μmに対して1度」は好条件下でようやく成立する限界値に近い設定であり、離型時に側面を擦ってシボが伸びる・白化する・意図しない光沢が出るという不具合がこの水準でも発生することがあります。当社が1度あたり8μmに絞っているのは、離型不良のリスクを抑えるため2割分を先に引いておく考え方です。深シボや軟質材では特にこの余裕が有効と考えております。",
+          text: "「シボ深さ10μmに対して1度」は好条件下でようやく成立する限界値に近い設定であり、離型時に側面を擦ってシボが伸びる・白化する・意図しない光沢が出るという不具合がこの水準でも発生することがあります。当社が1度あたり8μmに絞っているのは、離型不良のリスクを抑えるため2割分を先に引いておく考え方です。深シボや軟質材では特にこの余裕が有効と考えております。ただし、シボパターンによっては、1度＝10μmを基準とする場合もございます。",
         },
       ],
     },
@@ -380,7 +380,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "The figure of 1° per 10 μm of shibo depth is close to the limit and holds only under favorable conditions. Even at this level, defects can occur during ejection: the side walls are scraped, causing the shibo to stretch, whiten, or take on unintended gloss. We set our rule at 8 μm per degree, building in a 20% margin from the start to reduce the risk of release defects. We consider this margin especially effective for deep shibo and soft materials.",
+          text: "The figure of 1° per 10 μm of shibo depth is close to the limit and holds only under favorable conditions. Even at this level, defects can occur during ejection: the side walls are scraped, causing the shibo to stretch, whiten, or take on unintended gloss. We set our rule at 8 μm per degree, building in a 20% margin from the start to reduce the risk of release defects. We consider this margin especially effective for deep shibo and soft materials. That said, depending on the shibo pattern, we may use 10 μm per degree as the reference instead.",
         },
       ],
     },
@@ -517,7 +517,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "0度を含む0.5度以下は、原則として不可となります。POM・PPのような高収縮材では、収縮によって成形品がシボ面から離れるため、0度でもカジリなく離型できる場合がありますが、離型できることと狙った意匠を表現できることは別問題です。この条件では、転写不良やツヤむらが生じやすくなります。",
+          text: "抜き勾配1度未満は、原則として不可となります。POM・PPのような高収縮材では、収縮によって成形品がシボ面から離れるため、0度でもカジリなく離型できる場合がありますが、離型できることと狙った意匠を表現できることは別問題です。この条件では、転写不良やツヤムラが生じやすくなります。",
         },
       ],
     },
@@ -526,7 +526,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "As a rule, drafts of 0.5° or less, including 0°, are not possible. With high-shrinkage materials such as POM and PP, the part shrinks away from the shibo surface, so it may release cleanly without scuffing even at 0°. However, releasing the part and achieving the intended appearance are separate issues. Under these conditions, poor transfer and uneven gloss are more likely to occur.",
+          text: "As a rule, draft angles of less than 1° are not acceptable. With high-shrinkage materials such as POM and PP, the part shrinks away from the shibo surface, so it may release cleanly without galling even at 0°. However, releasing the part and achieving the intended appearance are separate issues. Under these conditions, poor texture transfer and uneven gloss are more likely to occur.",
         },
       ],
     },
@@ -714,7 +714,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "耐酸性膜でマスキングをし、エッチング液に浸して腐食させ（深さは時間でコントロール）、マスキング以外の鋼材面が凹となり、膜を除去して所定の形状を得る、という4ステップです。",
+          text: "耐酸性膜でマスキングをし、シャワー方式・浸漬・その他の方法でエッチング液により腐食させ（深さは時間でコントロール）、マスキング以外の鋼材面が凹となり、膜を除去して所定の形状を得る、という4ステップです。",
         },
       ],
     },
@@ -723,7 +723,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "It works in four steps: the surface is masked with an acid-resistant film; the mold is immersed in the etchant and etched (depth is controlled by time); the steel surface not covered by the mask becomes recessed; and the film is removed to leave the intended shape.",
+          text: "It works in four steps: the surface is masked with an acid-resistant film; the mold is etched with an etchant by spraying, immersion, or other methods, with depth controlled by etching time; the unmasked steel surface becomes recessed; and the film is removed to leave the intended shape.",
         },
       ],
     },
@@ -739,17 +739,17 @@ export const faqItems: FaqItem[] = [
           items: [
             {
               dt: "マスキング",
-              dd: "加工したくない部分をテープや塗料などで覆う工程。求められる性能は工法によって異なる（サンドブラスト用は耐圧、エッチング用は耐酸・耐薬品）",
+              dd: "加工したくない部分をテープや塗料などで覆う工程。求められる性能は工法によって異なります（サンドブラスト用は耐圧、エッチング用は耐酸・耐薬品）。",
             },
             {
               dt: "耐酸性膜",
-              dd: "エッチングの際に腐食させたくない部分を保護する膜。この膜がない部分だけが腐食して凹になる",
+              dd: "エッチングの際に腐食させたくない部分を保護する膜。この膜がない部分だけが腐食して凹になります。",
             },
           ],
         },
         {
           type: "note",
-          text: "エッチング用マスキングには、使用する薬液に対する耐酸性・耐薬品性と、加工中に剥離しにくい密着性が求められます。（サンドブラスト用は耐圧性が求められる）",
+          text: "エッチング用マスキングには、使用する薬液に対する耐酸性・耐薬品性と、加工中に剥離しにくい密着性が求められます。",
         },
       ],
     },
@@ -771,7 +771,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "note",
-          text: "Masking for etching must be resistant to acids and chemicals in the etchant used, and must adhere well enough not to peel during processing. (Masking for sandblasting requires pressure resistance.)",
+          text: "Masking for etching must be resistant to acids and chemicals in the etchant used, and must adhere well enough not to peel during processing.",
         },
       ],
     },
@@ -1255,7 +1255,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "パターン転写とエッチングを段階的に繰り返します。一段目で最初のパターンを転写・腐食し（例：40μ）、二段目では新しいパターンで新たな穴ができると同時に、一段目でできた穴がそのまま深くなり、角が腐食でやや丸くなります。三段目でさらに深く、角はさらに丸くなり、最後にパターン無しで全体をエッチングすれば頂点の角も丸まって目標形状がほぼ再現できます。",
+          text: "パターン転写とエッチングを段階的に繰り返します。一段目で最初のパターンを転写・腐食し（例：40μm）、二段目では新しいパターンで新たな穴ができると同時に、一段目でできた穴がそのまま深くなり、角が腐食でやや丸くなります。三段目でさらに深く、角はさらに丸くなり、最後にパターン無しで全体をエッチングすれば頂点の角も丸まって目標形状がほぼ再現できます。",
         },
         {
           type: "p",
@@ -1294,8 +1294,8 @@ export const faqItems: FaqItem[] = [
             "抜き勾配 … 深さ上限の足切り。金型設計の初期に確定させる",
             "樹脂と転写率 … PPは浅く出る／GFは繊維が浮いて潰れる／軟質はツヤ（グロス値）が下がる",
             "要求機能 … 防眩性にはランダムな柄、グリップ性には山頂部が平坦な形状、洗浄性には浅く丸みを帯びた谷形状が適する",
-            "光沢度 … 深さとツヤは独立変数。60度グロス値で数値管理する",
-            "色との相互作用 … 黒は深く粗く見え、淡色は浅く見える。グロス値が高いほど深く見え、低いほど浅く見える。中間色で決める",
+            "光沢度 … 深さとツヤは別々に調整できる項目。60度グロス値で数値管理する [→Q30]",
+            "色との相互作用 … 黒は深く粗く見え、淡色は浅く見える。グロス値が高いほど深く見え、低いほど浅く見える。複数の色を展開する場合は中間色で決め、各色の実色シボ板で確認する [→Q37]",
             "部品形状・型構成 … シボ合わせ、R部の深浅、PL・ピン跡・ゲート跡との相性",
             "後工程との両立 … 印刷・箔押し・溶着・シール面はシボを抜く（マスキング）",
             "補修性とコスト … 型修理を想定するなら補修しやすい梨地系。深彫りは時間が支配的",
@@ -1318,8 +1318,8 @@ export const faqItems: FaqItem[] = [
             "Draft angle: sets the upper limit on depth. Finalize it early in mold design",
             "Resin and transfer rate: PP transfers shallower; with GF, fibers rise to the surface and flatten the texture; soft materials lower the gloss (gloss value)",
             "Required function: random patterns suit anti-glare, flat-topped peaks suit grip, and shallow, rounded valleys suit cleanability",
-            "Gloss: depth and gloss are independent variables. Control gloss numerically using the 60° gloss value",
-            "Interaction with color: black looks deeper and coarser, light colors look shallower. Higher gloss looks deeper, lower gloss looks shallower. Decide using a mid-tone color",
+            "Gloss: depth and gloss can be adjusted independently. Gloss is controlled numerically using the 60° gloss value. [→Q30]",
+            "Interaction with color: black looks deeper and coarser, while light colors look shallower. Higher gloss looks deeper, and lower gloss looks shallower. When offering a product in multiple colors, decide on the shibo using a mid-tone color, then check it on textured sample plates in each actual color. [→Q37]",
             "Part geometry and mold configuration: shibo matching between parts, depth variation on radii, and compatibility with the parting line, ejector pin marks, and gate marks",
             "Compatibility with downstream processes: keep printing, hot stamping, welding, and sealing surfaces free of shibo (masking)",
             "Repairability and cost: if mold repair is anticipated, matte-type shibo is easier to repair. For deep engraving, machining time dominates",
@@ -1402,7 +1402,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "note",
-          text: "当社で発行しているサンプルは、黒色がABS、透明がPCとなっております。",
+          text: "当社で発行しているサンプルは特に注記がない限り、黒色がABS、透明がPCとなっております。",
         },
       ],
     },
@@ -1423,7 +1423,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "q38",
     cat: "d",
-    terms: ["グロス", "ツヤむら", "ヒケ"],
+    terms: ["グロス", "ツヤムラ", "ヒケ"],
     ja: {
       q: "シボの品質はどうやって管理していますか。",
       a: [
@@ -1433,7 +1433,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "p",
-          text: "なお、ツヤむら・ヒケ・ウェルド・傷付きという4つの不具合は、いずれも見え方が光沢に左右されるため、シボ形状やグロスを適切に設計することで、これらを目立ちにくくできる場合があります。ただし、シボ加工だけでヒケやウェルドそのものを解消するものではありません。製品設計、金型設計、ゲート位置、成形条件などと併せた対策が必要です。",
+          text: "なお、ツヤムラ・ヒケ・ウェルド・傷付きという4つの不具合は、いずれも見え方が光沢に左右されるため、シボ形状やグロスを適切に設計することで、これらを目立ちにくくできる場合があります。ただし、シボ加工だけでヒケやウェルドそのものを解消するものではありません。製品設計、金型設計、ゲート位置、成形条件などと併せた対策が必要です。",
         },
       ],
     },
@@ -1470,7 +1470,7 @@ export const faqItems: FaqItem[] = [
             [
               "プリハードン鋼",
               "NAK80 / NAK55 / PX5",
-              "シボ用途の主力。NAK80は組織が均一で鏡面性も高い",
+              "シボ用途の主力。NAK80は組織が均一で鏡面性も高い。快削性重視の鋼種は、介在物が点状のムラになることがある",
             ],
             ["炭素鋼", "S55C / S50C", "偏析・脱炭層があると腐食ムラが出やすい"],
             [
@@ -1481,7 +1481,7 @@ export const faqItems: FaqItem[] = [
             [
               "ステンレス系",
               "STAVAX / HPM38 / S-STAR / S136",
-              "耐食性が高い＝腐食しにくく、条件が別物",
+              "耐食性が高い＝腐食しにくく、条件が別物。放電硬化層が残るとムラになりやすい",
             ],
             [
               "アルミ",
@@ -1506,7 +1506,7 @@ export const faqItems: FaqItem[] = [
             [
               "Pre-hardened steel",
               "NAK80 / NAK55 / PX5",
-              "The mainstay for shibo. NAK80 has a uniform structure and polishes to a high mirror finish",
+              "The mainstay for shibo. NAK80 has a uniform structure and polishes to a high mirror finish. Free-machining grades, however, may show inclusions as spotty unevenness in the shibo.",
             ],
             [
               "Carbon steel",
@@ -1521,7 +1521,7 @@ export const faqItems: FaqItem[] = [
             [
               "Stainless steels",
               "STAVAX / HPM38 / S-STAR / S136",
-              "High corrosion resistance means they etch slowly and need entirely different conditions",
+              "High corrosion resistance means they etch slowly and need entirely different conditions. If a hardened layer from EDM remains on the surface, the shibo tends to become uneven.",
             ],
             [
               "Aluminum",
@@ -1608,7 +1608,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "入れ子の合わせ部では柄が切れます。意匠面の分割線はデザイン側と事前に調整してください。シームレスを要求される場合はレーザー加工をご提案いたします。",
+          text: "入れ子の合わせ部では柄が切れます。意匠面の分割線はデザイン側と事前に調整してください。シームレスを要求される場合はレーザー加工やマスクリムーブ工法をご提案いたします。",
         },
       ],
     },
@@ -1617,7 +1617,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "The pattern is interrupted at the joints between inserts. Please coordinate the split lines on the cosmetic surface with the design side in advance. Where a seamless finish is required, we propose laser processing.",
+          text: "The pattern is interrupted at the joints between inserts. Please coordinate the split lines on the cosmetic surface with the design side in advance. Where a seamless finish is required, we propose laser processing or the mask-removal method.",
         },
       ],
     },
@@ -1640,7 +1640,7 @@ export const faqItems: FaqItem[] = [
             ],
             [
               "幾何学シボ・ヘアラインシボ",
-              "うすい錆はサンドブラストで除去できるが、錆の侵攻や当て傷は全面磨き直して再加工となる",
+              "うすい錆はサンドブラストで除去できるが、錆の進行や当て傷は全面磨き直して再加工となる",
             ],
             [
               "鏡面シボ（ドット等）",
@@ -1668,7 +1668,7 @@ export const faqItems: FaqItem[] = [
             ],
             [
               "Geometric and hairline shibo",
-              "Light rust can be removed by sandblasting, but advanced rust or impact damage requires re-polishing the entire surface and reprocessing",
+              "Light rust can be removed by sandblasting, but advanced rust or impact damage requires re-polishing the entire surface and re-texturing.",
             ],
             [
               "Mirror-combination shibo (dots, etc.)",
@@ -1757,7 +1757,10 @@ export const faqItems: FaqItem[] = [
     ja: {
       q: "めっきや窒化とシボは、どちらを先に行いますか。",
       a: [
-        { type: "p", text: "シボが先です。" },
+        {
+          type: "p",
+          text: "シボが先です。なお、焼入れ・焼戻しはシボの前に行います",
+        },
         {
           type: "defs",
           items: [
@@ -1771,7 +1774,7 @@ export const faqItems: FaqItem[] = [
             },
             {
               dt: "窒化",
-              dd: "硬化層ができるため、窒化後のエッチングは実質的に不可能です。（一部ラジカル窒化やソフトプラズマ窒化は窒化後の加工実績あり）",
+              dd: "硬化層ができるため、窒化後のエッチングは実質的に不可能です。（一部ラジカル窒化やソフトプラズマ窒化は窒化後の加工実績あり）また、一部、窒化後のシボ加工とツヤ出しのテスト実績もございます。別途ご相談ください。",
             },
           ],
         },
@@ -1780,7 +1783,10 @@ export const faqItems: FaqItem[] = [
     en: {
       q: "Which comes first: shibo, or plating and nitriding?",
       a: [
-        { type: "p", text: "Shibo comes first." },
+        {
+          type: "p",
+          text: "Shibo comes first. Note that hardening and tempering are carried out before shibo.",
+        },
         {
           type: "defs",
           items: [
@@ -1794,7 +1800,7 @@ export const faqItems: FaqItem[] = [
             },
             {
               dt: "Nitriding",
-              dd: "Because it forms a hardened layer, etching after nitriding is practically impossible (although we have experience processing molds after some radical nitriding and soft plasma nitriding treatments).",
+              dd: "Because it forms a hardened layer, etching after nitriding is practically impossible (although we have experience processing molds after some radical nitriding and soft plasma nitriding treatments). We have also carried out tests of shibo texturing and gloss finishing after nitriding in some cases. Please contact us to discuss your requirements.",
             },
           ],
         },
@@ -1829,15 +1835,15 @@ export const faqItems: FaqItem[] = [
     id: "q49",
     cat: "f",
     ja: {
-      q: "収縮率が大きい材料ほど、かじりやすいのですか。",
+      q: "収縮率が大きい材料ほど、カジリやすいのですか。",
       a: [
         {
           type: "p",
-          text: "いいえ。かじりやすさは3つの独立した軸で決まり、収縮率はそのうちの1軸にすぎません。POM・PPは収縮率が最大クラスでありながら低摩擦・自己潤滑性のためかじりリスクは低く、逆にPC・PMMAは収縮率が最小クラスでありながら金型密着性が高いためかじりリスクは高くなります。",
+          text: "いいえ。カジリやすさは3つの独立した軸で決まり、収縮率はそのうちの1軸にすぎません。POM・PPは収縮率が最大クラスでありながら低摩擦・自己潤滑性のためカジリリスクは低く、逆にPC・PMMAは収縮率が最小クラスでありながら金型密着性が高いためカジリリスクは高くなります。",
         },
         {
           type: "table",
-          head: ["軸", "何を決めるか", "リスクが高い材料", "有効な対策"],
+          head: ["軸", "何を決めるか", "値が大きい材料", "有効な対策"],
           rows: [
             [
               "収縮率",
@@ -1852,7 +1858,7 @@ export const faqItems: FaqItem[] = [
               "コーティング・離型剤",
             ],
             [
-              "流動性（溶融粘度）",
+              "流動性（流れやすさ）",
               "シボ谷底まで樹脂が入り込むか",
               "PA6・PA66・PBT・レニー",
               "シボ形状の見直し",
@@ -1873,7 +1879,7 @@ export const faqItems: FaqItem[] = [
           head: [
             "Factor",
             "What it determines",
-            "High-risk materials",
+            "Materials with high values",
             "Effective countermeasures",
           ],
           rows: [
@@ -1890,7 +1896,7 @@ export const faqItems: FaqItem[] = [
               "Coatings, release agents",
             ],
             [
-              "Flowability (melt viscosity)",
+              "Flowability (ease of flow)",
               "Whether resin penetrates to the bottom of the shibo valleys",
               "PA6, PA66, PBT, Reny",
               "Revising the shibo profile",
@@ -1913,7 +1919,7 @@ export const faqItems: FaqItem[] = [
             "収縮率",
             "溶融粘度",
             "密着・摩擦",
-            "かじりリスク",
+            "カジリリスク",
             "主メカニズムと優先対策",
           ],
           rows: [
@@ -2009,7 +2015,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "note",
-          text: "数値は標準グレードの一般的な目安です。実際の設計は使用グレードのデータシートで検証してください。",
+          text: "数値は標準グレードの一般的な目安です。レニーの収縮率は、GF強化グレードの値です。実際の設計は使用グレードのデータシートで検証してください。",
         },
       ],
     },
@@ -2119,7 +2125,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "note",
-          text: "Values are general guidelines for standard grades. Verify actual designs against the data sheet for the grade you use.",
+          text: "Values are general guidelines for standard grades. The shrinkage values for Reny are for GF-reinforced grades. Verify actual designs against the data sheet for the grade you use.",
         },
       ],
     },
@@ -2204,7 +2210,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "ガラス繊維が表面に浮くとシボの質感が崩れ、深い柄ほど顕著になります。かじりが起きた場合は繊維端の噛み込み跡が出ます。勾配は1.2倍前後で見ておいてください。",
+          text: "ガラス繊維が表面に浮くとシボの質感が崩れ、深い柄ほど顕著になります。カジリが起きた場合は繊維端の噛み込み跡が出ます。勾配は1.2倍前後で見ておいてください。",
         },
       ],
     },
@@ -2239,7 +2245,7 @@ export const faqItems: FaqItem[] = [
             [
               "ツヤムラ",
               "ガス抜き不足／成形品の肉厚／成形時の転写ムラ",
-              "ガス抜き実施／肉厚調整／成形時の圧力UP／部分的なツヤ調整",
+              "ガス抜き実施／肉厚調整／成形時の圧力アップ／部分的なツヤ調整",
             ],
             [
               "ヒケ",
@@ -2362,11 +2368,11 @@ export const faqItems: FaqItem[] = [
               dd: "肉厚の変化等によって成形品表面に凹凸が発生する現象。リブやボス部の裏側に出やすい",
             },
             {
-              dt: "ウエルドライン",
+              dt: "ウェルドライン",
               dd: "樹脂の流れがぶつかった箇所に線状に現れる跡。ガス抜き用の線シボ加工が対策",
             },
             {
-              dt: "ツヤむら",
+              dt: "ツヤムラ",
               dd: "光沢が部分的に不均一になる現象。高転写部と一般部の差として現れる",
             },
             {
@@ -2438,11 +2444,11 @@ export const faqItems: FaqItem[] = [
     id: "q57",
     cat: "g",
     ja: {
-      q: "かじり対策は、どの材料でも同じですか。",
+      q: "カジリ対策は、どの材料でも同じですか。",
       a: [
         {
           type: "p",
-          text: "異なります。かじりには2つのメカニズムがあり、対策が正反対に近くなります。材料名だけで対策を決めず、まずどちらかの対策が必要かを判別してください。",
+          text: "異なります。カジリには2つのメカニズムがあり、対策が正反対に近くなります。材料名だけで対策を決めず、まずどちらの対策が必要かを判別してください。",
         },
         {
           type: "table",
@@ -2482,7 +2488,7 @@ export const faqItems: FaqItem[] = [
       a: [
         {
           type: "p",
-          text: "No. Scuffing has two mechanisms, and their countermeasures are nearly opposite. Do not decide on a countermeasure from the material name alone; first determine which mechanism is at work.",
+          text: "No. Galling has two mechanisms, and their countermeasures are nearly opposite. Do not decide on a countermeasure from the material name alone; first determine which mechanism is at work.",
         },
         {
           type: "table",
@@ -2522,7 +2528,7 @@ export const faqItems: FaqItem[] = [
     id: "q58",
     cat: "g",
     ja: {
-      q: "なぜ低粘度の材料はかじるのですか。",
+      q: "なぜ低粘度の材料はカジリが起きるのですか。",
       a: [
         {
           type: "p",
@@ -2535,7 +2541,7 @@ export const faqItems: FaqItem[] = [
       ],
     },
     en: {
-      q: "Why do low-viscosity materials scuff?",
+      q: "Why does galling occur with low-viscosity materials?",
       a: [
         {
           type: "p",
@@ -2579,7 +2585,7 @@ export const faqItems: FaqItem[] = [
             [
               "突き出し速度",
               "速すぎ・不均一",
-              "応力が一部に集中し、擦れ傷状のかじりが発生する",
+              "応力が一部に集中し、擦れ傷状のカジリが発生する",
               "多段突き出し／エアエジェクタ併用で力を分散",
             ],
             [
@@ -2681,7 +2687,7 @@ export const faqItems: FaqItem[] = [
     id: "q61",
     cat: "g",
     ja: {
-      q: "キャビ取られとかじりが同時に出ます。",
+      q: "キャビ取られとカジリが同時に出ます。",
       a: [
         {
           type: "p",
@@ -2689,7 +2695,7 @@ export const faqItems: FaqItem[] = [
         },
         {
           type: "p",
-          text: "また、製品が収縮しながら逃げる方向とシボの抜き方向が一致しないと、シボ壁面に対して斜め方向のせん断力が働き、擦り傷状のかじりになります。確認すべきは次の5項目です。",
+          text: "また、製品が収縮しながら逃げる方向とシボの抜き方向が一致しないと、シボ壁面に対して斜め方向のせん断力が働き、擦り傷状のカジリになります。確認すべきは次の5項目です。",
         },
         {
           type: "list",
@@ -2731,7 +2737,7 @@ export const faqItems: FaqItem[] = [
     id: "q62",
     cat: "g",
     ja: {
-      q: "同じ金型・同じシボなのに、かじりが出たり出なかったりします。",
+      q: "同じ金型・同じシボなのに、カジリが出たり出なかったりします。",
       a: [
         {
           type: "p",
@@ -2891,7 +2897,7 @@ export const faqItems: FaqItem[] = [
             "型材の鋼種・硬度・熱処理状態",
             "補修・溶接の有無（共材かどうかを含む）",
             "成形樹脂・色・GFの有無",
-            "現状の抜き勾配（→ シボ深さ÷8 で検算）",
+            "現状の抜き勾配（→ シボ深さ÷8 で検算。シボパターンによっては÷10）",
             "製品肉厚と立ち壁高さ",
             "抱きつく面／離れる面の区別",
             "分割線・入れ子の位置、柄の切れ方の許容",
@@ -2914,7 +2920,7 @@ export const faqItems: FaqItem[] = [
             "Mold steel grade, hardness, and heat treatment condition",
             "Any repairs or welding (including whether matching material was used)",
             "Molding resin, color, and whether it is glass-filled",
-            "Current draft (check with depth ÷ 8)",
+            "Current draft angle (check with shibo depth ÷ 8, or ÷ 10 for some shibo patterns)",
             "Part wall thickness and side-wall height",
             "Which surfaces the part shrinks onto and which it shrinks away from",
             "Locations of split lines and inserts, and acceptable pattern breaks",
@@ -2973,7 +2979,7 @@ export const faqItems: FaqItem[] = [
         {
           type: "list",
           items: [
-            "新しいシボ導入に向けての事前相談（特に幾何柄系は形状制約があります）",
+            "新しいシボ導入に向けての事前相談（特に幾何柄シボは形状制約があります）",
             "金型材質の統一化。統一が困難な場合は、いずれの材質かの情報開示",
             "シボ加工先の統一化と専用シボ番号の運用",
             "事前全体打合せの実施",
@@ -2988,7 +2994,7 @@ export const faqItems: FaqItem[] = [
         {
           type: "list",
           items: [
-            "Consult with us before introducing a new shibo (geometric patterns in particular have shape constraints)",
+            "Advance consultation before introducing a new shibo (geometric patterns in particular impose constraints on part geometry)",
             "Standardize mold materials or, if that is difficult, tell us which material is used",
             "Standardize on a single texturing supplier and use dedicated shibo numbers",
             "Hold an overall preliminary meeting",
@@ -3072,5 +3078,21 @@ export function faqBlocksToText(blocks: FaqBlock[]): string {
         [b.head.join("／"), ...b.rows.map((r) => r.join("："))].join(" "),
       );
   }
-  return parts.join(" ");
+  return qrefToText(parts.join(" "));
 }
+
+// 参照箇所へのリンクヘルパー
+const QREF = /\s*\[→Q(\d+)\]/g;
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** 表示用：[→Q30] → <a href="#q30">→Q30</a> */
+export const qrefToHtml = (s: string) =>
+  escapeHtml(s).replace(
+    QREF,
+    (_, n) => ` <a class="c-qref" href="#q${n}">→Q${n}</a>`,
+  );
+
+/** JSON-LD用：[→Q30] を取り除く */
+export const qrefToText = (s: string) => s.replace(QREF, "");

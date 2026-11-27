@@ -549,6 +549,21 @@ const showWip = lang === "en" && !EN_READY;
     }
   }
 
+  // 参照リンク [→Q30] で到着した設問を一瞬ハイライト
+  .p-techfaq__qa.is-flash {
+    animation: qaFlash 1.8s ease-out;
+  }
+
+  @keyframes qaFlash {
+    0%,
+    25% {
+      background-color: rgba($color-secondary, 0.18);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
   /*相互リンクボタン*/
   .p-techfaq__guideLink {
     margin-top: 2rem;
@@ -745,6 +760,41 @@ const showWip = lang === "en" && !EN_READY;
     document.getElementById("faqNav")?.addEventListener("click", (e) => {
       const a = (e.target as HTMLElement).closest(".p-techfaq__link");
       if (a && toc && !desktop.matches) toc.open = false;
+    });
+
+    // ── 設問参照リンク [→Q30]：スムーズスクロール＋到着先を一瞬ハイライト ──
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    root.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>(
+        "a.c-qref",
+      );
+      if (!a) return;
+      const id = a.getAttribute("href")!.slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+
+      // 絞り込みで参照先が非表示になっていたら解除
+      if (target.hidden && input) {
+        input.value = "";
+        applyFilter();
+      }
+
+      target.scrollIntoView({
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+        block: "start",
+      });
+      history.pushState(null, "", `#${id}`);
+
+      // 連続クリックでもハイライトを再生し直す
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
+      target.addEventListener(
+        "animationend",
+        () => target.classList.remove("is-flash"),
+        { once: true },
+      );
     });
   }
 </script>
